@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>🔮 สีเสื้อมงคล</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; background: #f9f9f9; color: #333; }
+    .card { background: white; padding: 20px; margin: 10px 0; border-radius: 12px; box-shadow: 0 3px 6px rgba(0,0,0,0.1); }
+    h1 { color: #8b3dff; text-align: center; }
+    h2 { margin: 10px 0; }
+    .color-box { display: inline-block; width: 20px; height: 20px; border-radius: 50%; margin-left: 10px; vertical-align: middle; }
+  </style>
+</head>
+<body>
+  <h1>🔮 ดวงรายวัน + สีเสื้อมงคล</h1>
+  <div id="today"></div>
+  <div class="card" id="horoscopes">กำลังโหลด...</div>
+
+  <script>
+    const today = new Date();
+    const tomorrow = new Date(today.getTime() + 24*60*60*1000);
+    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    document.getElementById("today").innerHTML = `<h2>วันที่พรุ่งนี้: ${tomorrow.toLocaleDateString("th-TH", options)}</h2>`;
+
+    fetch("lucky-color.json")
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById("horoscopes").innerHTML =
+          Object.entries(data).map(([sign, color]) =>
+            `<p><b>${sign}:</b> <span class="color-box" style="background:${color.toLowerCase()}"></span> ${color}</p>`
+          ).join("");
+      })
+      .catch(err => {
+        document.getElementById("horoscopes").innerHTML = "ไม่สามารถโหลดข้อมูลได้";
+        console.error(err);
+      });
+  </script>
+</body>
+</html>
